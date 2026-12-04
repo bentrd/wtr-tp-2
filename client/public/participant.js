@@ -161,12 +161,12 @@ function mettreAJourSalles() {
 }
 
 function libelleChoix(choix) {
+  const id = sondage.id;
   const element = document.createElement(sondage.open ? "button" : "span");
   element.textContent = choix;
   if (sondage.open) {
     element.type = "button";
-    element.disabled = monChoix !== null || voteEnCours || rejointSalle || !socket.connected;
-    element.addEventListener("click", () => voter(sondage.id, choix));
+    element.addEventListener("click", () => voter(id, choix));
   }
   return element;
 }
@@ -176,6 +176,9 @@ function afficherSondage() {
   sondageEtat.textContent = sondage ? texteSondage(sondage) : "Aucun sondage dans cette salle.";
   if (sondage) {
     afficherResultats(resultats, sondage, libelleChoix);
+    for (const bouton of resultats.querySelectorAll("button")) {
+      bouton.disabled = monChoix !== null || voteEnCours || rejointSalle || !socket.connected;
+    }
   } else {
     resultats.replaceChildren();
   }

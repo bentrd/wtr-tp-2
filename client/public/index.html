@@ -20,10 +20,10 @@
   <main class="page">
     <section id="connexion" class="carte">
       <h2>Participer</h2>
-      <form id="form-pseudo">
+      <form id="form-pseudo" method="post">
         <label for="pseudo">Votre pseudo</label>
         <div class="ligne">
-          <input id="pseudo" name="pseudo" required autocomplete="nickname">
+          <input id="pseudo" name="pseudo" required maxlength="40" autocomplete="nickname">
           <button>Se connecter</button>
         </div>
       </form>
@@ -36,7 +36,7 @@
           <h2>Les salles</h2>
           <button id="quitter" class="secondaire" type="button">Se déconnecter</button>
         </div>
-        <div id="salles" class="ligne" aria-label="Choisir une salle"></div>
+        <div id="salles" class="ligne" role="group" aria-label="Choisir une salle"></div>
         <p id="salle-etat" class="etat" role="status">Choisissez une salle.</p>
       </section>
 
