@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace animateur</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script defer src="/common.js"></script>
+  <script defer src="/animateur.js"></script>
+</head>
+<body>
+  <header>
+    <div class="page top">
+      <h1>Espace animateur</h1>
+      <a href="/">Espace participant</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section id="connexion" class="carte">
+      <h2>Connexion animateur</h2>
+      <form id="form-token">
+        <label for="token">Token animateur</label>
+        <div class="ligne">
+          <input id="token" name="token" type="password" required autocomplete="current-password">
+          <button>Se connecter</button>
+        </div>
+      </form>
+    </section>
+    <p id="connexion-etat" class="etat" role="status"></p>
+
+    <div id="gestion" hidden>
+      <section class="carte">
+        <div class="ligne entete">
+          <h2>Les salles</h2>
+          <button id="quitter" class="secondaire" type="button">Se déconnecter</button>
+        </div>
+        <div id="salles" class="salles-admin"></div>
+        <label for="salle">Salle à gérer</label>
+        <select id="salle"></select>
+      </section>
+
+      <div class="grille gestion">
+        <section class="carte">
+          <h2>Sondage</h2>
+          <div id="sondage-en-cours" hidden>
+            <h3 id="question-actuelle"></h3>
+            <p id="sondage-etat"></p>
+            <ul id="resultats" class="resultats"></ul>
+            <button id="clore" type="button">Clore le sondage</button>
+          </div>
+          <form id="form-sondage">
+            <label for="question">Question</label>
+            <input id="question" name="question" required>
+            <fieldset>
+              <legend>Choix</legend>
+              <div class="choix">
+                <label>Choix 1 <input name="choix" required></label>
+                <label>Choix 2 <input name="choix" required></label>
+                <label>Choix 3 <input name="choix"></label>
+                <label>Choix 4 <input name="choix"></label>
+              </div>
+            </fieldset>
+            <label for="duree">Durée en secondes (facultatif)</label>
+            <input id="duree" name="duree" type="number" min="1" step="1">
+            <button>Ouvrir le sondage</button>
+          </form>
+          <p id="sondage-message" class="etat" role="status"></p>
+        </section>
+
+        <section class="carte">
+          <h2>Message privé</h2>
+          <form id="form-message">
+            <label for="destinataire">Participant</label>
+            <select id="destinataire" name="destinataire" required></select>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="3" required></textarea>
+            <button id="envoyer">Envoyer</button>
+          </form>
+          <p id="message-etat" class="etat" role="status"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

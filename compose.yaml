@@ -1,0 +1,18 @@
+services:
+  server:
+    build: ./server
+    environment:
+      ANIMATEUR_TOKEN: ${ANIMATEUR_TOKEN:-salon-demo}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3001/health"]
+      interval: 3s
+      timeout: 2s
+      retries: 5
+
+  client:
+    build: ./client
+    ports:
+      - "3000:80"
+    depends_on:
+      server:
+        condition: service_healthy
